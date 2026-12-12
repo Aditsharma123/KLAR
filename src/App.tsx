@@ -19,40 +19,43 @@ import { ChallengePane } from "./components/ChallengePane";
 import { EntryFormPane } from "./components/EntryFormPane";
 import { HistoryModal, RulesModal, SubmissionPopup } from "./components/Modals";
 
+import {
+  DEFAULT_FALLBACK_HISTORY,
+  DEFAULT_FALLBACK_QUESTION,
+} from "./fallbackData";
+
 const ACTIVE_FINGERPRINT_KEY = "klar_active_fingerprint_v3";
 
-const DEFAULT_FALLBACK_QUESTION: QuestionDrop = {
-  round: 2,
-  id: "round-002",
-  date: "2026-12-11",
-  days: 4,
-  category: "Hostel Logic · Creative Proof",
-  reward: "Snickers or KitKat",
-  question:
-    "YOUR HOSTEL WATER COOLER DISPENSES LUKEWARM WATER ONLY BETWEEN 1:00 AM AND 3:00 AM EVEN THOUGH ITS COMPRESSOR HUMS LOUDER THAN USUAL. USING ONLY EVERYDAY DORM ITEMS AND ZERO TOOLS, DESIGN A 3-STEP TEST TO PROVE WHETHER IT IS A STUCK THERMOSTAT, A CLOGGED FILTER, OR SOMEONE SECRETLY REFILLING IT WITH HOT KETTLE WATER.",
-};
+function getJsonPaths(filename: string): string[] {
+  if (typeof document !== "undefined") {
+    const hasViteClient = Boolean(document.querySelector('script[src*="@vite/client"]'));
+    const hasRawTsxTag = Boolean(document.querySelector('script[src*="/src/main.tsx"]'));
+    if (hasRawTsxTag && !hasViteClient) {
+      return [`./public/${filename}`, `./${filename}`];
+    }
+  }
+  return [`./${filename}`, `./public/${filename}`];
+}
 
-const DEFAULT_FALLBACK_HISTORY: QuestionDrop[] = [
-  {
-    round: 1,
-    id: "round-001",
-    date: "2026-12-07",
-    days: 4,
-    category: "Hostel Logic · Creative Proof",
-    reward: "Snickers or KitKat",
-    question:
-      "AT 2:14 AM THE HOSTEL CORRIDOR LIGHT FLICKERS IN MORSE ONLY WHEN NOBODY IS WALKING. DESIGN A ZERO-COST EXPERIMENT USING ONLY DORM ROOM ITEMS TO PROVE WHETHER IT IS THE WIRING OR THE WIND, AND EXPLAIN YOUR LOGIC IN UNDER 120 WORDS.",
-  },
-];
-
-async function fetchJsonFresh<T>(relativePath: string): Promise<T> {
+async function fetchJsonFresh<T>(relativePaths: string[]): Promise<T> {
+  if (typeof window !== "undefined" && window.location.protocol === "file:") {
+    throw new Error("file-protocol");
+  }
   const bust = `t=${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-  const sep = relativePath.includes("?") ? "&" : "?";
-  const res = await fetch(`${relativePath}${sep}${bust}`, {
-    cache: "no-store",
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return (await res.json()) as T;
+  for (const relativePath of relativePaths) {
+    try {
+      const sep = relativePath.includes("?") ? "&" : "?";
+      const res = await fetch(`${relativePath}${sep}${bust}`, {
+        cache: "no-store",
+      });
+      if (res.ok) {
+        return (await res.json()) as T;
+      }
+    } catch {
+      // Try next candidate path
+    }
+  }
+  throw new Error("Unable to fetch JSON from configured paths");
 }
 
 export default function App() {
@@ -109,8 +112,10 @@ export default function App() {
 
     try {
       [remoteQ, remoteHist] = await Promise.all([
-        fetchJsonFresh<QuestionDrop>("./question.json"),
-        fetchJsonFresh<QuestionDrop[]>("./history.json").catch(() => []),
+        fetchJsonFresh<QuestionDrop>(getJsonPaths("question.json")),
+        fetchJsonFresh<QuestionDrop[]>(getJsonPaths("history.json")).catch(
+          () => []
+        ),
       ]);
     } catch {
       remoteQ = DEFAULT_FALLBACK_QUESTION;

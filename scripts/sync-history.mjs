@@ -4,6 +4,7 @@ import path from "node:path";
 const root = process.cwd();
 const questionPath = path.join(root, "public", "question.json");
 const historyPath = path.join(root, "public", "history.json");
+const fallbackPath = path.join(root, "src", "fallbackData.ts");
 
 const questionRaw = fs.readFileSync(questionPath, "utf8");
 const active = JSON.parse(questionRaw);
@@ -40,3 +41,13 @@ if (existingIdx === -1) {
 } else {
   console.log("Active question is already archived in public/history.json");
 }
+
+const fallbackContent = `import type { QuestionDrop } from "./utils/arenaLogic";
+
+// Synced from public/question.json and public/history.json for file:// offline viewing
+export const DEFAULT_FALLBACK_QUESTION: QuestionDrop = ${JSON.stringify(active, null, 2)};
+
+export const DEFAULT_FALLBACK_HISTORY: QuestionDrop[] = ${JSON.stringify(history, null, 2)};
+`;
+fs.writeFileSync(fallbackPath, fallbackContent);
+console.log("Synced src/fallbackData.ts");

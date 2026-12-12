@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import * as esbuild from 'esbuild';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
@@ -16,7 +17,7 @@ export default defineConfig(() => {
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
-        closeBundle(error?: Error): void {
+        async closeBundle(error?: Error): Promise<void> {
           if (error) {
             return;
           }
@@ -26,6 +27,52 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
+          // Also generate classic IIFE bundle + CSS for raw GitHub Pages root & file:// opening
+          const distAssetsDir = path.resolve(distDir, 'assets');
+          const publicStandalone = path.resolve(__dirname, 'public/standalone');
+          const distStandalone = path.resolve(distDir, 'standalone');
+          fs.mkdirSync(publicStandalone, {recursive: true});
+          fs.mkdirSync(distStandalone, {recursive: true});
+
+          if (fs.existsSync(distAssetsDir)) {
+            const cssFile = fs.readdirSync(distAssetsDir).find((f) => f.endsWith('.css'));
+            if (cssFile) {
+              const cssSrc = path.join(distAssetsDir, cssFile);
+              fs.copyFileSync(cssSrc, path.join(publicStandalone, 'klar.css'));
+              fs.copyFileSync(cssSrc, path.join(distStandalone, 'klar.css'));
+            }
+          }
+
+          const outJs = path.join(publicStandalone, 'klar.js');
+          await esbuild.build({
+            entryPoints: [path.resolve(__dirname, 'src/main.tsx')],
+            bundle: true,
+            minify: true,
+            format: 'iife',
+            target: ['es2020'],
+            define: {
+              'process.env.NODE_ENV': '"production"',
+              'import.meta.env': '{}',
+            },
+            plugins: [
+              {
+                name: 'ignore-css-for-iife',
+                setup(build) {
+                  build.onResolve({filter: /\.css$/}, () => ({
+                    path: 'ignored-css',
+                    namespace: 'ignored-css',
+                  }));
+                  build.onLoad({filter: /.*/, namespace: 'ignored-css'}, () => ({
+                    contents: '',
+                    loader: 'js',
+                  }));
+                },
+              },
+            ],
+            outfile: outJs,
+          });
+          fs.copyFileSync(outJs, path.join(distStandalone, 'klar.js'));
         },
       },
     ],

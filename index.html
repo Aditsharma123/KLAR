@@ -25,5 +25,48 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        if (window.__KLAR_FALLBACK_LOADING__) return;
+        function injectStandalone(basePath, onError) {
+          var css = document.createElement("link");
+          css.rel = "stylesheet";
+          css.href = basePath + "klar.css";
+          document.head.appendChild(css);
+
+          var js = document.createElement("script");
+          js.src = basePath + "klar.js";
+          if (onError) js.onerror = onError;
+          document.body.appendChild(js);
+        }
+
+        function bootStandaloneIfUnmounted(preferPublicPath) {
+          if (window.__KLAR_MOUNTED__ || window.__KLAR_FALLBACK_LOADING__) return;
+          window.__KLAR_FALLBACK_LOADING__ = true;
+          if (preferPublicPath) {
+            injectStandalone("./public/standalone/", function () {
+              injectStandalone("./standalone/");
+            });
+          } else {
+            injectStandalone("./standalone/", function () {
+              injectStandalone("./public/standalone/");
+            });
+          }
+        }
+
+        window.addEventListener("DOMContentLoaded", function () {
+          var isFile = window.location.protocol === "file:";
+          var hasViteClient = Boolean(document.querySelector('script[src*="@vite/client"]'));
+          var hasRawTsxTag = Boolean(document.querySelector('script[src*="/src/main.tsx"]'));
+          if (isFile || (hasRawTsxTag && !hasViteClient)) {
+            bootStandaloneIfUnmounted(hasRawTsxTag);
+          } else {
+            setTimeout(function () {
+              bootStandaloneIfUnmounted(false);
+            }, 1500);
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

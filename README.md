@@ -50,11 +50,12 @@ Edit `public/question.json` directly on GitHub (or locally) and push:
 3. Click **Deploy → New deployment → Web app** (**Execute as**: `Me`, **Who has access**: `Anyone`).
 4. Paste your `/exec` URL into `src/config.ts` (`APPS_SCRIPT_URL`).
 
-## 4. Build & GitHub Pages Deploy
+## 4. Build, GitHub Pages & Local Opening
 
-```bash
-npm install
-npm run build
-```
+### Option 1 — GitHub Actions (Recommended)
+1. Push this repo to GitHub (`main` branch).
+2. In **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions** (`.github/workflows/deploy-pages.yml` builds and publishes `dist/` automatically).
 
-Deploy the `dist/` output to GitHub Pages (or configure GitHub Pages with Vite build).
+### Option 2 — Deploy from Branch `main` (`/ root`) or Open Downloaded `index.html`
+1. Run `npm run build` once before pushing (this updates `public/standalone/klar.js` and `public/standalone/klar.css`).
+2. Either set **Settings → Pages → Source** to **Deploy from a branch (`main` / `/ (root)`)**, OR download the folder and open `index.html` (or `dist/index.html`) directly in your browser — it automatically loads the standalone classic bundle with no blank white page.
