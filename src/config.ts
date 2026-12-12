@@ -1,0 +1,26 @@
+export interface ArenaConfig {
+  APPS_SCRIPT_URL: string;
+  ARENA_NAME: string;
+  DEFAULT_COUNTRY_CODE: string;
+  DEFAULT_ROUND_DAYS: number;
+  QUESTION_POLL_MS: number;
+  WINNER_CACHE_MS: number;
+  PHOTO_MAX_DIMENSION: number;
+  PHOTO_JPEG_QUALITY: number;
+  MAX_SUBMIT_RETRIES: number;
+  BASE_RETRY_DELAY_MS: number;
+}
+
+export const ARENA_CONFIG: ArenaConfig = {
+  APPS_SCRIPT_URL:
+    "https://script.google.com/macros/s/AKfycbzvvyRT-MkNSvqSIpn59nG7tBeBXsMJPSI3hDteorGjOWK_DRkqrlWjEJsdMAeKQ-U4/exec",
+  ARENA_NAME: "KLAR",
+  DEFAULT_COUNTRY_CODE: "91",
+  DEFAULT_ROUND_DAYS: 4,
+  QUESTION_POLL_MS: 15000,
+  WINNER_CACHE_MS: 25000,
+  PHOTO_MAX_DIMENSION: 480,
+  PHOTO_JPEG_QUALITY: 0.78,
+  MAX_SUBMIT_RETRIES: 3,
+  BASE_RETRY_DELAY_MS: 1200,
+};

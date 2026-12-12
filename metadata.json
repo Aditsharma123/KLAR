@@ -1,0 +1,6 @@
+{
+  "name": "KLAR — Hostel Drop",
+  "description": "Every 3-4 days, one original challenge for hostel students. Zero AI. Perfect accuracy and creativity wins Snickers or KitKat.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

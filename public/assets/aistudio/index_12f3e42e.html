@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KLAR — Hostel Drop</title>
+  <meta name="description" content="Every 3-4 days, one original challenge for hostel students. Zero AI. Perfect accuracy and creativity wins Snickers or KitKat." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle SVG Liquid Glass Specular / Edge Refraction Filter -->
+  <svg class="svg-filters" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="apple-liquid-edge" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+        <feImage id="liquid-edge-map" href="" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="dispMap" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="0.035" xChannelSelector="R" yChannelSelector="G" result="refracted" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Minimal Editorial Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="wordmark" aria-label="KLAR">K L A R</span>
+      <span class="hairline-sep" aria-hidden="true"></span>
+      <span class="telemetry-label">HOSTEL DROP</span>
+    </div>
+
+    <div class="topbar-center" aria-live="polite">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="telemetry-label tabular" id="live-date">----.--.--</span>
+      <span class="hairline-sep" aria-hidden="true"></span>
+      <span class="telemetry-value tabular" id="live-clock">00:00:00</span>
+      <span class="hairline-sep" aria-hidden="true"></span>
+      <span class="telemetry-label" id="sync-status">LIVE</span>
+    </div>
+
+    <nav class="topbar-actions" aria-label="Primary navigation">
+      <button type="button" class="liquid-pill liquid-pill--dark" id="btn-history" aria-haspopup="dialog">
+        <span>HISTORY</span>
+        <span class="pill-count tabular" id="history-count">01</span>
+      </button>
+      <button type="button" class="liquid-pill liquid-pill--dark" id="btn-rules" aria-haspopup="dialog">
+        <span>RULES</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- 50/50 Performance Gym Split -->
+  <main class="split-arena">
+    <!-- LEFT HALF: Soft Black (#18181A) + Deep Matte Cipher Canvas (#0D0D0F) -->
+    <section class="pane-dark" aria-label="Active Challenge">
+      <div class="pane-inner-dark">
+        <div class="dark-ambient" aria-hidden="true">
+          <div class="ambient-glow ambient-glow--cool"></div>
+          <div class="ambient-glow ambient-glow--lime"></div>
+        </div>
+
+        <!-- Round & Countdown Telemetry Strip -->
+        <div class="telemetry-strip">
+          <div class="telemetry-cell">
+            <span class="telemetry-label">ROUND</span>
+            <span class="telemetry-metric tabular" id="round-label">01</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">CLOSES IN</span>
+            <span class="telemetry-metric tabular" id="countdown-timer">--D --H --M --S</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">GUARANTEED</span>
+            <span class="telemetry-metric" id="reward-label">SNICKERS / KITKAT</span>
+          </div>
+        </div>
+
+        <!-- Live Question Update Notice -->
+        <div class="drop-alert hidden" id="drop-alert" role="status">
+          <span class="lime-badge">NEW DROP</span>
+          <span class="telemetry-label">QUESTION UPDATED AUTOMATICALLY</span>
+        </div>
+
+        <!-- Deep Matte Black (#0D0D0F) Self-Decoding Scramble Stage -->
+        <div class="cipher-stage" id="cipher-stage">
+          <div class="cipher-header">
+            <span class="telemetry-label" id="question-category">HOSTEL LOGIC // CREATIVE PROOF</span>
+            <span class="telemetry-label tabular" id="question-date-tag">DROP 2026-12-11</span>
+          </div>
+
+          <h1 class="cipher-question tabular" id="cipher-question" aria-live="polite">
+            LOADING PROMPT...
+          </h1>
+
+          <div class="cipher-footer">
+            <span class="telemetry-label warn-text">NO AI PERMITTED · INSTANT DISQUALIFICATION</span>
+            <span class="telemetry-label">ORIGINAL WORK ONLY</span>
+          </div>
+        </div>
+
+        <!-- Clean Editorial Protocol Grid -->
+        <div class="protocol-section">
+          <div class="protocol-header">
+            <span class="telemetry-label">CHALLENGE PROTOCOL</span>
+          </div>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <span class="telemetry-label">CADENCE</span>
+              <span class="spec-val">Every 3–4 Days (Weekly Max)</span>
+            </div>
+            <div class="spec-item">
+              <span class="telemetry-label">SELECTION</span>
+              <span class="spec-val">Accuracy + Creativity</span>
+            </div>
+            <div class="spec-item">
+              <span class="telemetry-label">CONFIRMATION</span>
+              <span class="spec-val">Face Photo + WhatsApp Notice</span>
+            </div>
+            <div class="spec-item">
+              <span class="telemetry-label">REWARD POOL</span>
+              <span class="spec-val">Snickers or KitKat · Scaling Weekly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT HALF: Butter Cream Gallery (#F4F0E6) + Apple Liquid Glass Form -->
+    <section class="pane-cream" aria-label="Submit Entry">
+      <div class="cream-ambient" aria-hidden="true">
+        <div class="cream-light cream-light--top"></div>
+        <div class="cream-light cream-light--bottom"></div>
+      </div>
+
+      <div class="pane-inner-cream">
+        <div class="gallery-header">
+          <div>
+            <span class="telemetry-label dark-label">OFFICIAL ENTRY</span>
+            <h2 class="gallery-title">Submit Your Answer</h2>
+          </div>
+          <div class="liquid-pill liquid-pill--light">
+            <span class="tabular" id="form-round-badge">ROUND 01</span>
+          </div>
+        </div>
+
+        <form id="entry-form" class="liquid-card" novalidate>
+          <!-- Student Details -->
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="input-name" class="field-label">Full Name</label>
+              <input type="text" id="input-name" name="name" class="liquid-input" placeholder="Enter your full name" autocomplete="name" required />
+            </div>
+
+            <div class="field-group">
+              <label for="input-roll" class="field-label">Roll Number</label>
+              <input type="text" id="input-roll" name="rollNo" class="liquid-input uppercase-input" placeholder="Enter roll number" autocomplete="off" required />
+            </div>
+
+            <div class="field-group">
+              <label for="input-email" class="field-label">Email ID</label>
+              <input type="email" id="input-email" name="email" class="liquid-input" placeholder="name@college.edu" autocomplete="email" required />
+            </div>
+
+            <div class="field-group">
+              <label for="input-phone" class="field-label">WhatsApp Number</label>
+              <input type="tel" id="input-phone" name="phone" class="liquid-input tabular" placeholder="10-digit WhatsApp number" autocomplete="tel" required />
+            </div>
+          </div>
+
+          <!-- Liquid Glass Segmented Treat Preference -->
+          <div class="field-group">
+            <div class="label-row">
+              <span class="field-label">Preferred Treat</span>
+              <span class="field-hint">Final treat depends on round budget (Snickers or KitKat guaranteed)</span>
+            </div>
+            <div class="liquid-segmented" role="radiogroup" aria-label="Preferred treat">
+              <button type="button" class="segmented-btn active" data-treat="Snickers" aria-pressed="true">
+                Snickers
+              </button>
+              <button type="button" class="segmented-btn" data-treat="KitKat" aria-pressed="false">
+                KitKat
+              </button>
+            </div>
+          </div>
+
+          <!-- Face Identification Photo -->
+          <div class="field-group">
+            <div class="label-row">
+              <span class="field-label">Face Photo</span>
+              <span class="telemetry-label dark-label" id="photo-size-label">CLEAR FACE REQUIRED</span>
+            </div>
+
+            <div class="photo-capture-box" id="photo-capture-box">
+              <div class="photo-preview-frame" id="photo-preview-frame">
+                <video id="camera-stream" class="hidden" autoplay playsinline muted></video>
+                <img id="photo-preview" class="hidden" alt="Captured face preview" />
+                <div class="photo-placeholder" id="photo-placeholder">
+                  <span class="telemetry-label dark-label">FACE ID</span>
+                  <span class="field-hint">Clear face photo</span>
+                </div>
+              </div>
+
+              <div class="photo-controls">
+                <button type="button" class="liquid-pill liquid-pill--light" id="btn-open-camera">
+                  Open Camera
+                </button>
+                <button type="button" class="liquid-pill liquid-pill--light hidden" id="btn-snap-photo">
+                  Capture
+                </button>
+                <label class="liquid-pill liquid-pill--light file-label">
+                  <span>Upload Photo</span>
+                  <input type="file" id="input-photo-file" accept="image/*" capture="user" hidden />
+                </label>
+                <button type="button" class="liquid-pill liquid-pill--light hidden" id="btn-retake-photo">
+                  Retake
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Original Answer Textarea -->
+          <div class="field-group">
+            <div class="label-row">
+              <label for="input-answer" class="field-label">Your Solution</label>
+              <span class="telemetry-label dark-label tabular" id="word-counter">0 WORDS</span>
+            </div>
+            <textarea
+              id="input-answer"
+              name="answer"
+              class="liquid-input liquid-textarea"
+              rows="5"
+              placeholder="Write your original solution here. Copy-paste is disabled."
+              required
+            ></textarea>
+            <span class="field-hint" id="paste-warning">Paste is disabled. Your draft auto-saves locally while you write.</span>
+          </div>
+
+          <!-- Honor Pledge + Laser Lime CTA -->
+          <label class="pledge-row">
+            <input type="checkbox" id="input-pledge" required />
+            <span>I solved this 100% without AI. I understand any AI assistance results in instant disqualification.</span>
+          </label>
+
+          <button type="submit" class="lime-cta" id="btn-submit">
+            <span id="btn-submit-text">Submit Entry</span>
+          </button>
+
+          <div class="submit-feedback hidden" id="submit-feedback" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Post-Submission Reward Guarantee Popup -->
+  <div class="modal-backdrop hidden" id="submission-popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <div class="liquid-modal liquid-modal--narrow">
+      <div class="popup-badge-row">
+        <span class="lime-badge" id="popup-status-badge">ENTRY CONFIRMED</span>
+        <span class="telemetry-label tabular" id="popup-roll-tag">ROLL --</span>
+      </div>
+
+      <h2 id="popup-title" class="modal-title">Submission Received</h2>
+      <p class="popup-lead" id="popup-whatsapp-line">
+        Your answer and face verification are logged. Watch your WhatsApp for confirmation.
+      </p>
+
+      <div class="popup-guarantee-box">
+        <span class="telemetry-label">REWARD GUARANTEE &amp; BUDGET NOTICE</span>
+        <p class="popup-copy">
+          Your selected preference (<strong id="popup-selected-treat">Snickers</strong>) is noted, though the final treat you receive may be different from your selection depending entirely on our budget at that point in time.
+        </p>
+        <p class="popup-copy popup-copy--highlight">
+          What is 100% guaranteed: if your answer wins, you will definitely receive a reward — either a <strong>KitKat</strong> or a <strong>Snickers</strong>.
+        </p>
+        <p class="popup-copy">
+          More rewards will also be unlocked and added in upcoming weeks depending on how many entries come in each week.
+        </p>
+      </div>
+
+      <div class="popup-actions">
+        <button type="button" class="lime-cta" id="btn-close-popup">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question History Modal (from Day 1) -->
+  <div class="modal-backdrop hidden" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="liquid-modal">
+      <div class="modal-header">
+        <div>
+          <span class="telemetry-label">ARCHIVE · SINCE DAY 01</span>
+          <h2 id="history-modal-title" class="modal-title">Question History</h2>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="liquid-pill liquid-pill--dark liquid-pill--sm" id="btn-sort-history">
+            Newest First
+          </button>
+          <button type="button" class="liquid-pill liquid-pill--dark liquid-pill--sm" id="btn-close-history" aria-label="Close history">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="history-list"></div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-backdrop hidden" id="rules-modal" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+    <div class="liquid-modal liquid-modal--narrow">
+      <div class="modal-header">
+        <div>
+          <span class="telemetry-label">HOSTEL DROP PROTOCOL</span>
+          <h2 id="rules-modal-title" class="modal-title">Rules &amp; Rewards</h2>
+        </div>
+        <button type="button" class="liquid-pill liquid-pill--dark liquid-pill--sm" id="btn-close-rules" aria-label="Close rules">
+          Close
+        </button>
+      </div>
+      <div class="modal-body rules-body">
+        <div class="rule-row">
+          <span class="telemetry-label">01 · CADENCE</span>
+          <p>A new question drops every 3–4 days (at least once every week). The clock tracks the live window.</p>
+        </div>
+        <div class="rule-row">
+          <span class="telemetry-label">02 · ZERO AI</span>
+          <p>Using ChatGPT, Claude, Gemini, or any AI tool is strictly banned and results in instant disqualification.</p>
+        </div>
+        <div class="rule-row">
+          <span class="telemetry-label">03 · GUARANTEED REWARD</span>
+          <p>Winners with perfect accuracy and genuine creativity are 100% guaranteed either a KitKat or a Snickers (exact bar depends on round budget), with more rewards scaling as weekly entries grow.</p>
+        </div>
+        <div class="rule-row">
+          <span class="telemetry-label">04 · VERIFICATION</span>
+          <p>One entry per Roll Number per round, verified with a recognizable face photo and WhatsApp confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="fallback-data.js"></script>
+  <script src="crystal.js"></script>
+  <script src="cipher.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
